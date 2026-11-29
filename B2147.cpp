@@ -1,18 +1,23 @@
 #include <bits/stdc++.h>
 #define int long long
 using namespace std;
-double sum(int n,int x)
+double f(double x,int n)
 {
-    if(n==x+1)
+    if(n==1)
     {
-        return 1;
+        return sqrt(1+x);
     }
-    return pow(n,0.5)*sum(n-1,x);
+    else 
+    {
+        return sqrt(n+f(x,n-1));
+    }
 }
 signed main()
 {
-    int n,x;
-    cin>>n>>x;
-    cout<<sum(n,x)<<endl;
+    double x;
+    int n;
+    cin>>x>>n;
+    double ans=f(x,n);
+    printf("%.2lf",ans);
     return 0;
 }

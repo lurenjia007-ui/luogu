@@ -2,62 +2,62 @@
 #define int long long
 using namespace std;
 int n,m;
-char mp[1005][1005];
-int dist[1005][1005];
-queue<pair<int,int>> q;
-int dx[4]={0,0,1,-1};
-int dy[4]={1,-1,0,0};
-void bfs(int sx,int sy)
+char a[107][107];
+int dx[]={-1,0,1,0};
+int dy[]={0,1,0,-1};
+int dist[107][107];
+int ans=0;
+void bfs (int i,int j)
 {
-    dist[sx][sy]=0;
-    q.push({sx,sy});
+    dist[i][j]=0;
+    queue<pair<int,int>>q;
+    q.push({i,j});
     while(!q.empty())
     {
         pair<int,int> now=q.front();
         q.pop();
-        int x=now.first,y=now.second;
+        int nx=now.first,ny=now.second;
         for(int i=0;i<4;i++)
         {
-            int nx=x+dx[i], ny=y+dy[i];
-            if(nx>=1 && nx<=n && ny>=1 && ny<=m && dist[nx][ny]==-1)
+            int x=nx+dx[i],y=ny+dy[i];
+            if(x<1||x>n||y<1||y>m)
             {
-                if(mp[nx][ny]!='0')
-                {
-                    dist[nx][ny]=1;
-                    q.push({nx,ny});
-                }
+                continue;
             }
-        }   
+            if(dist[x][y]==1||a[x][y]=='0')
+            {
+                continue;
+            }
+            if(a[x][y]!='0'&&dist[x][y]==-1)
+            {
+                dist[x][y]=1;
+                q.push({x,y});
+            }
+        }
     }
+    ans++;
 }
 signed main()
 {
-    ios::sync_with_stdio(false);
-    cin.tie(0);cout.tie(0);
     cin>>n>>m;
     for(int i=1;i<=n;i++)
     {
         for(int j=1;j<=m;j++)
         {
-            cin>>mp[i][j];
-            dist[i][j]=-1;
+            cin>>a[i][j];
         }
     }
-    int ans=0;
+    memset(dist,-1,sizeof(dist));
     for(int i=1;i<=n;i++)
     {
         for(int j=1;j<=m;j++)
         {
-            if(mp[i][j]!='0')
+            if(a[i][j]!='0'&&dist[i][j]==-1)
             {
-                if(dist[i][j]==-1)
-                {
-                    ans++;
-                    bfs(i,j);
-                }
+                bfs(i,j);
             }
         }
     }
-    cout<<ans<<endl;
+    cout<<ans;
     return 0;
 }

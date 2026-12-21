@@ -2,7 +2,8 @@
 #define int long long
 using namespace std;
 int n,m;
-int a[100005],b[100005];
+const int N = 1e5 + 7;
+int a[N];
 int check(int x)
 {
     int sum=0;
@@ -13,49 +14,35 @@ int check(int x)
         {
             sum=a[i];
             num++;
-        }else 
-
+        }else
         {
             sum+=a[i];
         }
     }
-    if(num>m)
-    {
-        return 0;
-    }else if(num<m)
-    {
-        return 1;
-    }else 
-    {
-        return 2;
-    }
+    return num<=m;
 }
 signed main()
 {
+    int sum=0,maxx=-1e9;
     cin>>n>>m;
-    int maxx=0;
     for(int i=1;i<=n;i++)
     {
         cin>>a[i];
-        b[i]=a[i];
-        maxx+=a[i];
+        sum+=a[i];
+        maxx=max(maxx,a[i]);
     }
-    sort(b+1,b+1+n);
-    int le=b[n],ri=maxx;
-    while(le<ri)
+    int l=maxx,r=sum;
+    while(l<r)
     {
-        int mid=le+(ri-le)/2;
-        if(check(mid)==2)
+        int mid=l+(r-l)/2;
+        if(check(mid))
         {
-            ri=mid;
-        }else if(check(mid)==1)
+            r=mid;
+        }else
         {
-            ri=mid;
-        }else 
-        {
-            le=mid+1;
+            l=mid+1;
         }
     }
-    cout<<le<<endl;
+    cout<<l<<endl;
     return 0;
 }

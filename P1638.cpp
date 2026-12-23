@@ -11,16 +11,16 @@ signed main()
     {
         cin>>a[i];
     }
-    int l=1,sumn=0,ans=1e9;
+    int l=1,sum=0,ans=1e9;
     int al=1,ar=1;
     for(int r=1;r<=n;r++)
     {
         if(b[a[r]]==0)
         {
-            sumn++;
+            sum++;  
         }
         b[a[r]]++;
-        while(sumn==m)
+        while(sum==m)
         {
             if(r-l+1<ans)
             {
@@ -31,12 +31,11 @@ signed main()
             b[a[l]]--;
             if(b[a[l]]==0)
             {
-                sumn--;
+                sum--;
             }
             l++;
         }
-
     }
-    cout<<al<<" "<<ar<<endl;
+    cout<<al<<" "<<ar;
     return 0;
 }

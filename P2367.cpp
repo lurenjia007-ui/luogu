@@ -2,6 +2,7 @@
 #define int long long
 using namespace std;
 int a[10000005];
+int cha[5000007];
 signed main()
 {
     ios::sync_with_stdio(0);
@@ -12,25 +13,22 @@ signed main()
     for (int i = 1; i <= n; i++)
     {
         cin >> a[i];
-    }
-    for (int i = n; i >= 1; i--)
-    {
-        a[i] = a[i] - a[i - 1];
+        cha[i] = a[i] - a[i - 1];
     }
     while (p--)
     {
         int x, y, z;
         cin >> x >> y >> z;
-        a[x] += z;
-        a[y + 1] -= z;
+        cha[x] += z;
+        cha[y + 1] -= z;
     }
     int ans = 1e9;
     for (int i = 1; i <= n; i++)
     {
-        a[i] += a[i - 1];
-        if (a[i] < ans)
+        cha[i] += cha[i - 1];
+        if (cha[i] < ans)
         {
-            ans = a[i];
+            ans = cha[i];
         }
     }
     cout << ans << endl;
